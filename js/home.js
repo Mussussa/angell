@@ -76,4 +76,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     console.log("Website Angell School pronto para apresentação!");
+
+
+    //eveito no boato solicitar
+
+    // Criamos uma variável que aponta para o botão
+const botao = document.getElementById('btn-solicitar');
+
+// Criamos uma variável que aponta para a lista de opções
+const menu = document.getElementById('menu-opcoes');
+
+// 1. OUVIR: Ficamos à espera do clique no botão
+botao.addEventListener('click', function() {
+
+    // 2. AGIR: Vamos mexer na "lista de classes" do menu
+    // O 'toggle' funciona como um interruptor: se está ligado, desliga. Se está desligado, liga.
+    menu.classList.toggle('show');
+
+});
 });
