@@ -77,18 +77,21 @@
             align-items: center;
             text-align: center;
             color: white;
-            background: #000; /* Fundo preto enquanto carrega */
+            background: var(--azul); /* Fundo preto enquanto carrega */
         }
 
         .video-bg {
     position: absolute;
-    top: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 100%;
-    object-fit: cover; /* Garante que preenche sem distorcer */
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
     z-index: 1;
-        }
+    transform: translate(-50%, -50%); /* Centraliza o vídeo */
+    object-fit: cover; /* Faz o "crop" inteligente das laterais para preencher o topo e fundo */
+}
 
         .video-bg, #hero-logo {
             position: absolute;
@@ -161,6 +164,14 @@
             .nav-links.active { display: flex; }
             .menu-toggle { display: flex; }
             .price-banner { flex-direction: column; }
+            .hero {
+        height: 50vh; /* Reduzimos a altura no celular para o vídeo não esticar tanto */
+        background: var(--azul); /* Se houver sobra, será azul e não preto */
+    }
+
+    .video-bg {
+        object-fit: cover; /* Garante que o vídeo cubra toda a área de 50vh */
+    }
         }
     </style>
 </head>
