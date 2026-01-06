@@ -158,7 +158,20 @@
             font-weight: bold;
             margin-top: 40px;
             transform: translateY(20px);
+            animation: pulsar-botao 2s infinite ease-in-out;
         }
+        .cta-button:hover {
+    background: #128c7e; /* Um verde mais escuro ao tocar */
+    transform: translateY(-3px); /* Ele sobe um pouquinho */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+        @keyframes pulsar-botao {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(37, 211, 102, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
 
         @media (max-width: 768px) {
             .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 60px; left: 0; background: var(--azul); padding: 20px; }
@@ -168,6 +181,9 @@
             .hero {
         height: 50vh; /* Reduzimos a altura no celular para o vídeo não esticar tanto */
         background: var(--azul); /* Se houver sobra, será azul e não preto */
+        .cta-button {
+        margin-top: 25px; /* Um ajuste menor para o celular */
+            }
     }
 
     .video-bg {
