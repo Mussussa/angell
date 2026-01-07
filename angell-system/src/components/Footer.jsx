@@ -1,0 +1,26 @@
+import React from 'react';
+import '../App.css';
+
+const Footer = () => {
+    return (
+        <footer id="contacto">
+            <div className="footer-content">
+                <div className="contact-info">
+                    <h4>Contacte-nos</h4>
+                    <p><i className="fas fa-phone"></i> +258 877157154</p>
+                    <p><i className="fas fa-envelope"></i> angell@gmail.com</p>
+                </div>
+                <div className="location-info">
+                    <h4>Horário</h4>
+                    <p>Segunda a Sexta: 07h00 - 16h30</p>
+                </div>
+            </div>
+            <div className="dev-credit">
+                <p>&copy; 2026 Angell International School.</p>
+                <p>Desenvolvido por: <strong>Ismael Mussussa Chaibo</strong></p>
+            </div>
+        </footer>
+    );
+};
+
+export default Footer;
