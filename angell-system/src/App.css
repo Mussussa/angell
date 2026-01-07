@@ -26,11 +26,20 @@
     box-sizing: border-box;
 }
 
-/* Aplique o bloqueio de barra lateral apenas aqui */
+/* Força o HTML e o BODY a nunca serem maiores que a janela do navegador */
 html, body {
+    width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
     position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+#root {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
 }
 
 body {
