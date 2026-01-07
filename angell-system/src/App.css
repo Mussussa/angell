@@ -1,23 +1,26 @@
 /* ============================================
-   1. VARIÁVEIS GLOBAIS E RESET
+   1. VARIÁVEIS GLOBAIS INFANTIS
    ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;700;900&display=swap');
 
-   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
 :root {
-    /* Cores Principais */
-    --azul-principal: #0056b3;
-    --azul-secundario: #4a90e2;
-    --azul-claro: #e8f4ff;
-    --dourado: #ffc107;
-    --dourado-escuro: #e6ac00;
-    --branco: #ffffff;
+    /* 🌈 Cores Alegres e Infantis */
+    --azul-crianca: #4ECDC4;      /* Azul água/turquesa */
+    --rosa-fantasia: #FF6B8B;    /* Rosa vibrante */
+    --amarelo-sol: #FFD166;      /* Amarelo sol */
+    --verde-natureza: #06D6A0;   /* Verde alegre */
+    --roxo-magico: #B388FF;      /* Roxo suave */
+    --laranja-divertido: #FF9E6D; /* Laranja */
+    
+    /* Cores auxiliares */
+    --branco: #FFFFFF;
     --preto: #333333;
-    --cinza-claro: #f5f5f5;
-    --cinza-medio: #e0e0e0;
-    --cinza-escuro: #666666;
+    --cinza-claro: #F8F9FA;
+    
+    /* Cores de contato */
     --verde-whatsapp: #25D366;
-    --azul-telefone: #34B7F1;
-    --vermelho-email: #EA4335;
+    --azul-facebook: #1877F2;
+    --rosa-instagram: #E4405F;
 }
 
 * {
@@ -26,7 +29,6 @@
     box-sizing: border-box;
 }
 
-/* Força o HTML e o BODY a nunca serem maiores que a janela do navegador */
 html, body {
     width: 100%;
     max-width: 100vw;
@@ -34,6 +36,7 @@ html, body {
     position: relative;
     margin: 0;
     padding: 0;
+    font-family: 'Nunito', 'Comic Neue', sans-serif;
 }
 
 #root {
@@ -43,50 +46,58 @@ html, body {
 }
 
 body {
-    font-family: 'Poppins', 'Segoe UI', sans-serif; /* Adicionei Poppins se estiver importada, senão usa Segoe */
-    line-height: 1.6;
+    background: linear-gradient(135deg, #F8F9FA 0%, #E8F4FF 100%);
     color: var(--preto);
-    background-color: var(--branco);
-    overflow-x: hidden; /* Evita rolagem lateral indesejada no mobile */
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* ============================================
-   2. NAVBAR RESPONSIVA
-   ============================================ */
+   2. NAVBAR INFANTIL
+   ============================================= */
 .navbar {
-    background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-secundario) 100%);
-    padding: 15px 5%; /* % adapta melhor que px fixo */
+    background: linear-gradient(90deg, var(--azul-crianca) 0%, var(--verde-natureza) 100%);
+    padding: 15px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
     z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 5px solid var(--amarelo-sol);
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 15px;
 }
 
 .logo-container img {
-    height: 45px;
-    border-radius: 8px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid var(--branco);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease;
+}
+
+.logo-container img:hover {
+    transform: rotate(10deg) scale(1.1);
 }
 
 .school-name {
     color: var(--branco);
-    font-weight: bold;
-    font-size: 1.2rem;
+    font-weight: 900;
+    font-size: 1.5rem;
     letter-spacing: 1px;
+    text-shadow: 2px 2px 0 var(--rosa-fantasia);
+    font-family: 'Comic Neue', cursive;
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    gap: 30px;
     align-items: center;
     list-style: none;
 }
@@ -94,79 +105,103 @@ body {
 .nav-links a {
     color: var(--branco);
     text-decoration: none;
-    font-weight: 500;
-    font-size: 1rem;
-    transition: color 0.3s ease;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 8px 15px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
     position: relative;
+    font-family: 'Comic Neue', cursive;
 }
 
 .nav-links a:hover {
-    color: var(--dourado);
+    background: var(--amarelo-sol);
+    color: var(--preto);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 209, 102, 0.4);
 }
 
-/* Menu Hambúrguer (Escondido no Desktop) */
+.nav-links a::before {
+    content: '🎯';
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+/* Menu Hambúrguer */
 .menu-toggle {
     display: none;
     flex-direction: column;
     cursor: pointer;
-    gap: 5px;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 50%;
+    background: var(--rosa-fantasia);
 }
 
 .bar {
-    width: 25px;
-    height: 3px;
+    width: 30px;
+    height: 4px;
     background-color: var(--branco);
-    border-radius: 2px;
+    border-radius: 10px;
     transition: all 0.3s ease;
 }
 
 /* ============================================
-   3. HERO SECTION
-   ============================================ */
-/* ============================================
-   3. HERO SECTION - REFEITO E RESPONSIVO
-   ============================================ */
+   3. HERO SECTION INFANTIL
+   ============================================= */
 .hero {
     position: relative;
     width: 100%;
-    min-height: 100vh; /* Ocupa no mínimo a tela inteira */
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden; /* Trava vazamentos laterais */
-    background-color: #000000; /* Fundo de segurança */
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--azul-crianca) 0%, var(--roxo-magico) 100%);
 }
 
-/* O Vídeo de fundo */
 .video-bg {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Faz o vídeo cobrir toda a área sem distorcer */
+    object-fit: cover;
     z-index: 0;
-    filter: brightness(0.4); /* Escurece para dar leitura ao texto */
+    opacity: 0.3;
 }
 
-/* O Logo como Background (Marca d'água) */
+/* Balões flutuantes */
+.hero::before {
+    content: '🎈🎨✏️🎵🩰🎭';
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.2;
+    animation: float 20s infinite linear;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% { transform: translateX(-100px) translateY(0px); }
+    50% { transform: translateX(100px) translateY(-50px); }
+    100% { transform: translateX(-100px) translateY(0px); }
+}
+
 #hero-logo {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70%; /* Grande no fundo */
-    max-width: 600px;
+    width: 300px;
     height: auto;
-    opacity: 0.15; /* Bem suave para não brigar com o texto */
+    opacity: 0.1;
     z-index: 1;
-    pointer-events: none; /* Mouse ignora o logo, foca nos botões */
-    filter: grayscale(100%) brightness(2); /* Estilo marca d'água */
+    filter: brightness(1.5);
 }
 
 .hero-content {
     position: relative;
-    z-index: 2; /* À frente do vídeo e do logo */
+    z-index: 2;
     text-align: center;
     width: 100%;
     max-width: 900px;
@@ -175,340 +210,597 @@ body {
 }
 
 #welcome-text {
-    font-size: clamp(2rem, 7vw, 3.8rem); /* Fonte que se adapta sozinha */
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-shadow: 
+        3px 3px 0 var(--rosa-fantasia),
+        6px 6px 0 var(--amarelo-sol);
+    animation: bounce 2s infinite;
+    font-family: 'Comic Neue', cursive;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
 .hero-content p {
-    font-size: clamp(1rem, 3vw, 1.3rem);
-    margin-bottom: 30px;
-    font-weight: 300;
-    letter-spacing: 1px;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: var(--amarelo-sol);
+    text-shadow: 2px 2px 0 var(--rosa-fantasia);
 }
 
-/* Estilo do Botão Principal */
+/* Botão Principal Infantil */
 .cta-button {
-    background: var(--dourado);
-    color: var(--azul-principal);
-    padding: 15px 40px;
-    font-size: 1.1rem;
+    background: var(--rosa-fantasia);
+    color: var(--branco);
+    padding: 20px 50px;
+    font-size: 1.3rem;
     border-radius: 50px;
-    font-weight: bold;
+    font-weight: 900;
     text-transform: uppercase;
+    border: none;
+    cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 5px 20px rgba(255, 193, 7, 0.3);
+    box-shadow: 
+        0 10px 0 var(--verde-natureza),
+        0 15px 25px rgba(255, 107, 139, 0.4);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Comic Neue', cursive;
 }
 
 .cta-button:hover {
-    transform: translateY(-3px);
-    background: var(--branco);
-    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 0 var(--verde-natureza),
+        0 20px 35px rgba(255, 107, 139, 0.6);
+    background: #FF5277;
 }
 
-/* Menu de Opções (Dropdown) */
+.cta-button:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 5px 0 var(--verde-natureza),
+        0 10px 20px rgba(255, 107, 139, 0.4);
+}
+
+/* Menu de Opções */
 .options-menu {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 20px;
-    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 25px;
+    margin-top: 30px;
     width: 100%;
-    max-width: 450px;
-    animation: slideUp 0.4s ease-out;
+    max-width: 500px;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 3px dashed var(--amarelo-sol);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.options-menu p small {
+    color: var(--azul-crianca);
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.options-menu > div {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .opt {
-    padding: 12px 20px;
-    border-radius: 12px;
+    padding: 15px 25px;
+    border-radius: 15px;
     text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: 0.2s;
+    gap: 12px;
+    transition: all 0.3s ease;
+    min-width: 150px;
+    justify-content: center;
+    border: 2px solid transparent;
 }
 
-/* Animações */
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.opt.whatsapp {
+    background: var(--verde-whatsapp);
+    color: white;
 }
 
-/* Responsividade Mobile */
-@media (max-width: 768px) {
-    .hero {
-        min-height: 100vh; /* Garante tela cheia no celular */
-    }
-    
-    #hero-logo {
-        width: 90%; /* Logo maior no mobile para preencher o fundo */
-        opacity: 0.1;
-    }
+.opt.telefone {
+    background: var(--azul-facebook);
+    color: white;
+}
+
+.opt.email {
+    background: var(--rosa-instagram);
+    color: white;
+}
+
+.opt:hover {
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--amarelo-sol);
 }
 
 /* ============================================
-   4. PRICE BANNER
-   ============================================ */
+   4. PRICE BANNER DIVERTIDO
+   ============================================= */
 .price-banner {
-    background: var(--dourado);
-    padding: 30px 10%;
+    background: linear-gradient(90deg, var(--amarelo-sol) 0%, var(--laranja-divertido) 100%);
+    padding: 30px 5%;
     display: flex;
     justify-content: center;
     gap: 30px;
-    flex-wrap: wrap; /* Permite quebrar linha */
+    flex-wrap: wrap;
+    border-top: 5px dotted var(--rosa-fantasia);
+    border-bottom: 5px dotted var(--verde-natureza);
 }
 
 .price-item {
-    background: rgba(255,255,255,0.2);
-    padding: 15px 25px;
-    border-radius: 10px;
-    color: var(--azul-principal);
-    font-weight: bold;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px 30px;
+    border-radius: 20px;
+    color: var(--preto);
+    font-weight: 900;
     display: flex;
     align-items: center;
-    gap: 10px;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    flex-shrink: 1; 
-    max-width: 100%;
+    gap: 15px;
+    font-size: 1.2rem;
+    box-shadow: 5px 5px 0 var(--roxo-magico);
+    border: 3px solid var(--branco);
+    transition: all 0.3s ease;
 }
 
-.price-item.highlight {
-    background: var(--branco);
-    color: var(--vermelho-email);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+.price-item:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    box-shadow: 10px 10px 0 var(--roxo-magico);
+}
+
+.price-item i {
+    font-size: 1.5rem;
+    color: var(--rosa-fantasia);
 }
 
 /* ============================================
-   5. MAIN CONTENT & GRID
-   ============================================ */
+   5. MAIN CONTENT INFANTIL
+   ============================================= */
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 60px 20px;
+    padding: 80px 20px;
 }
 
 .section-title {
     text-align: center;
-    font-size: 2.2rem;
-    color: var(--azul-principal);
-    margin-bottom: 40px;
+    font-size: 3rem;
+    color: var(--azul-crianca);
+    margin-bottom: 50px;
     position: relative;
+    font-family: 'Comic Neue', cursive;
 }
+
+.section-title::before, .section-title::after {
+    content: '🎨🌟⭐✨🎯';
+    position: absolute;
+    top: -10px;
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+.section-title::before { left: 0; }
+.section-title::after { right: 0; }
 
 .section-title::after {
     content: '';
     display: block;
-    width: 60px;
-    height: 4px;
-    background: var(--dourado);
-    margin: 10px auto;
+    width: 100px;
+    height: 6px;
+    background: linear-gradient(90deg, var(--rosa-fantasia), var(--amarelo-sol));
+    margin: 20px auto;
+    border-radius: 3px;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
+    gap: 40px;
 }
 
 .card {
     background: var(--branco);
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    border-top: 5px solid var(--azul-principal);
-    transition: transform 0.3s ease;
+    border-radius: 25px;
+    padding: 35px 30px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 5px var(--branco);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid transparent;
+    background-clip: padding-box;
 }
 
-.card:hover { transform: translateY(-5px); }
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(90deg, 
+        var(--azul-crianca),
+        var(--verde-natureza),
+        var(--rosa-fantasia),
+        var(--amarelo-sol)
+    );
+}
 
-.card h3 { color: var(--azul-principal); margin-bottom: 15px; }
+.card:nth-child(1) { border-color: var(--azul-crianca); }
+.card:nth-child(2) { border-color: var(--verde-natureza); }
+.card:nth-child(3) { border-color: var(--rosa-fantasia); }
+.card:nth-child(4) { border-color: var(--amarelo-sol); }
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.card h3 {
+    color: var(--preto);
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card:nth-child(1) h3::before { content: '🏫'; }
+.card:nth-child(2) h3::before { content: '⭐'; }
+.card:nth-child(3) h3::before { content: '📝'; }
+.card:nth-child(4) h3::before { content: '🎭'; }
+
+.card p, .card li {
+    color: var(--preto);
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.card li {
+    padding: 10px 0;
+    border-bottom: 2px dotted var(--cinza-claro);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card li:last-child {
+    border-bottom: none;
+}
 
 /* ============================================
-   6. GALLERY
-   ============================================ */
+   6. GALERIA INFANTIL
+   ============================================= */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 35px;
 }
 
 .gallery-card {
     background: var(--branco);
-    border-radius: 15px;
+    border-radius: 25px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 0 0 5px var(--branco);
+    transition: all 0.4s ease;
+    border: 5px solid var(--amarelo-sol);
+}
+
+.gallery-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.2),
+        0 0 30px rgba(255, 209, 102, 0.3);
 }
 
 .gallery-image-container {
-    height: 220px;
+    height: 250px;
     overflow: hidden;
+    position: relative;
+}
+
+.gallery-image-container::after {
+    content: '📸';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--rosa-fantasia);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
 }
 
 .gallery-image-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s;
+    transition: transform 0.6s ease;
 }
 
-.gallery-card:hover .gallery-image-container img { transform: scale(1.1); }
-.gallery-info { padding: 20px; }
+.gallery-card:hover .gallery-image-container img {
+    transform: scale(1.1) rotate(1deg);
+}
+
+.gallery-info {
+    padding: 25px;
+}
+
+.gallery-info h3 {
+    color: var(--azul-crianca);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.event-desc {
+    color: var(--preto);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.client-comment {
+    background: linear-gradient(135deg, var(--azul-crianca), var(--verde-natureza));
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    font-style: italic;
+    position: relative;
+    border-left: 5px solid var(--amarelo-sol);
+}
+
+.client-comment i {
+    color: var(--amarelo-sol);
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
 
 /* ============================================
-   7. FOOTER
-   ============================================ */
+   7. FOOTER INFANTIL
+   ============================================= */
 footer {
-    background: var(--azul-principal);
+    background: linear-gradient(135deg, var(--azul-crianca) 0%, var(--verde-natureza) 100%);
     color: var(--branco);
-    padding: 60px 20px 20px;
-    margin-top: 60px;
+    padding: 60px 20px 30px;
+    margin-top: 80px;
+    border-top: 10px solid var(--amarelo-sol);
+    position: relative;
+}
+
+footer::before {
+    content: '👶🧒🎈🎨📚✏️';
+    position: absolute;
+    top: -30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 2rem;
+    opacity: 0.8;
 }
 
 .footer-content {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    gap: 40px;
+    gap: 50px;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 0 auto 40px;
+}
+
+.contact-info, .location-info {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+footer h4 {
+    color: var(--amarelo-sol);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+footer h4::before {
+    font-size: 1.3rem;
+}
+
+.contact-info h4::before { content: '📞'; }
+.location-info h4::before { content: '⏰'; }
+
+footer p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+}
+
+footer i {
+    color: var(--amarelo-sol);
+    font-size: 1.2rem;
+    width: 25px;
+    text-align: center;
 }
 
 .dev-credit {
     text-align: center;
-    margin-top: 50px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    font-size: 0.9rem;
+    padding-top: 30px;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    font-size: 1rem;
+}
+
+.dev-credit p {
+    margin-bottom: 10px;
+    display: block;
+}
+
+.dev-credit strong {
+    color: var(--amarelo-sol);
+    font-size: 1.1rem;
 }
 
 /* ============================================
-   8. ADMIN PANEL (RESPONSIVO)
-   ============================================ */
-.admin-login-container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: linear-gradient(rgba(0, 86, 179, 0.9), rgba(0, 86, 179, 0.9)), url('/escola.jpg');
-    background-size: cover;
-}
+   8. RESPONSIVIDADE
+   ============================================= */
 
-.login-card {
-    background: var(--branco);
-    padding: 40px 30px;
-    border-radius: 15px;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-}
-
-.admin-dashboard {
-    padding: 40px 5%;
-    background: var(--azul-claro);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-}
-
-.form-card {
-    background: var(--branco);
-    padding: 30px;
-    border-radius: 15px;
-    width: 100%;
-    max-width: 700px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-.post-form input, .post-form textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
-/* ============================================
-   9. MEDIA QUERIES (O SEGREDO DA RESPONSIVIDADE)
-   ============================================ */
-
-/* TABLET E MOBILE (Menor que 768px) */
+/* TABLET */
 @media (max-width: 768px) {
-    /* Navbar vira Menu Lateral/Hambúrguer */
     .menu-toggle {
         display: flex;
-        z-index: 1001;
     }
 
     .nav-links {
         position: fixed;
         top: 0;
-        right: -100%; /* Esconde fora da tela */
+        right: -100%;
         height: 100vh;
-        width: 70%;
-        background: rgba(0, 86, 179, 0.98);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        width: 80%;
+        background: linear-gradient(135deg, var(--azul-crianca), var(--rosa-fantasia));
         flex-direction: column;
         justify-content: center;
-        transition: right 0.4s ease;
+        padding: 20px;
+        transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         z-index: 1000;
-        box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+        box-shadow: -5px 0 20px rgba(0,0,0,0.3);
     }
 
     .nav-links.active {
-        right: 0; /* Traz para a tela */
+        right: 0;
     }
 
-    /* Hero Textos menores */
-    #welcome-text { font-size: 2rem; }
-    .hero-content p { font-size: 1rem; }
-    .hero { height: 70vh; }
+    .nav-links a {
+        font-size: 1.3rem;
+        padding: 15px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        margin: 10px 0;
+    }
 
-    /* Price Banner Empilhado */
+    #welcome-text {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.5rem;
+    }
+
+    .cta-button {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+    }
+
+    .options-menu {
+        width: 90%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
     .price-banner {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
     }
-    
-    .price-item {
+}
+
+/* MOBILE PEQUENO */
+@media (max-width: 480px) {
+    .school-name {
+        font-size: 1.2rem;
+    }
+
+    #welcome-text {
+        font-size: 2rem;
+        text-shadow: 
+            2px 2px 0 var(--rosa-fantasia),
+            4px 4px 0 var(--amarelo-sol);
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
         text-align: center;
+    }
+
+    footer p {
         justify-content: center;
     }
 }
 
-/* MOBILE PEQUENO (Menor que 480px) */
-@media (max-width: 480px) {
-    .navbar { padding: 15px; }
-    .school-name { font-size: 1rem; }
-    
-    #welcome-text { font-size: 1.6rem; }
-    .hero { height: 65vh; }
-    
-    .options-menu {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .opt { justify-content: center; padding: 12px; }
-    
-    .container { padding: 40px 15px; }
-    
-    /* Admin Full Screen no Mobile */
-    .form-card { padding: 20px; }
-    .admin-dashboard { padding: 20px 10px; }
+/* ANIMAÇÕES EXTRAS */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
 }
 
-/* ANIMAÇÕES */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+.card:hover h3 {
+    animation: pulse 1s infinite;
+}
+
+/* Elementos decorativos */
+.price-banner::before {
+    content: '💰🎁📚';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: float 15s infinite linear reverse;
 }

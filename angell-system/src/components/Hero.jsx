@@ -41,7 +41,7 @@ const Hero = () => {
                                 <a href="tel:+258877157154" className="opt telefone">
                                     <i className="fas fa-phone-alt"></i> Telefone
                                 </a>
-                                <a href="mailto:angell@gmail.com" className="opt email">
+                                <a href="mailto:angellinternationalcomunity@gmail.com" className="opt email">
                                     <i className="fas fa-envelope"></i> E-mail
                                 </a>
                             </div>
