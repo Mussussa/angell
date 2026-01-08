@@ -182,6 +182,7 @@ background-blend-mode: luminosity;
     justify-content: center;
     overflow: hidden;
     background-color: #010;
+    overflow: visible !important;
 }
 
 .video-bg {

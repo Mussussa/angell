@@ -10,7 +10,7 @@ const PriceBanner = () => {
             </div>
             <div className="price-item">
                 <i className="fas fa-edit"></i>
-                <span>Inscrição 2026: 700 MZN <br />
+                <span>Taxa de Inscrição : 700 MZN <br />
                 <small>07:00-11:30 | 12:00-16:30</small></span>
                 
             </div>
