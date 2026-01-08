@@ -12,7 +12,7 @@ const Admin = () => {
     const [titulo, setTitulo] = useState('');
     const [descricao, setDescricao] = useState('');
     const [comentario, setComentario] = useState('');
-    const [foto, setFoto] = useState(null);
+    const [foto, setFoto] = useState(null); // Aqui aceitaremos foto ou vídeo
     const [postagens, setPostagens] = useState([]);
 
     useEffect(() => {
@@ -56,10 +56,15 @@ const Admin = () => {
 
     const publicarAcontecimento = async (e) => {
         e.preventDefault();
-        if (!foto) return alert("Selecione uma foto!");
+        if (!foto) return alert("Selecione um arquivo (foto ou vídeo)!");
         setCarregando(true);
 
         try {
+            // LÓGICA PARA DETECTAR TIPO
+            const extensao = foto.name.split('.').pop().toLowerCase();
+            const eVideo = ['mp4', 'webm', 'ogg', 'mov'].includes(extensao);
+            const tipoArquivo = eVideo ? 'video' : 'imagem';
+
             const nomeArquivo = `${Date.now()}_${foto.name}`;
             const { error: uploadError } = await supabase.storage
                 .from('galeria-escola')
@@ -69,15 +74,22 @@ const Admin = () => {
 
             const { data: urlData } = supabase.storage.from('galeria-escola').getPublicUrl(nomeArquivo);
 
+            // SALVANDO NO BANCO COM O TIPO
             const { error: insertError } = await supabase
                 .from('acontecimentos')
-                .insert([{ titulo, descricao, comentario, imagem_url: urlData.publicUrl }]);
+                .insert([{ 
+                    titulo, 
+                    descricao, 
+                    comentario, 
+                    imagem_url: urlData.publicUrl,
+                    tipo: tipoArquivo // Salva se é video ou imagem
+                }]);
 
             if (insertError) throw insertError;
 
             alert("Publicado com sucesso! ✨");
             setTitulo(''); setDescricao(''); setComentario(''); setFoto(null);
-            buscarPostagens(); // Atualiza a lista abaixo
+            buscarPostagens(); 
         } catch (error) {
             alert(error.message);
         } finally {
@@ -85,12 +97,10 @@ const Admin = () => {
         }
     };
 
-    // FUNÇÃO PARA DELETAR POSTAGEM
     const deletarPostagem = async (id, imagemUrl) => {
         if (!window.confirm("Tem certeza que deseja apagar esta postagem? 😢")) return;
 
         try {
-            // 1. Deletar do Banco de Dados
             const { error: dbError } = await supabase
                 .from('acontecimentos')
                 .delete()
@@ -98,7 +108,6 @@ const Admin = () => {
 
             if (dbError) throw dbError;
 
-            // 2. Opcional: Deletar a imagem do Storage (ajuste o caminho se necessário)
             const nomeArquivo = imagemUrl.split('/').pop();
             await supabase.storage.from('galeria-escola').remove([nomeArquivo]);
 
@@ -126,7 +135,6 @@ const Admin = () => {
 
     return (
         <div className="admin-dashboard">
-            {/* FORMULÁRIO DE POSTAGEM */}
             <div className="form-card">
                 <header style={{display: 'flex', justifyContent: 'space-between', marginBottom: '20px'}}>
                     <h2>Nova Publicação</h2>
@@ -137,7 +145,14 @@ const Admin = () => {
                     <input type="text" placeholder="Título" value={titulo} onChange={e => setTitulo(e.target.value)} required />
                     <textarea placeholder="Descrição" value={descricao} onChange={e => setDescricao(e.target.value)} required />
                     <input type="text" placeholder="Comentário da Foto" value={comentario} onChange={e => setComentario(e.target.value)} required />
-                    <input type="file" accept="image/*" onChange={e => setFoto(e.target.files[0])} />
+                    
+                    {/* ATUALIZADO: accept agora permite vídeos também */}
+                    <input 
+                        type="file" 
+                        accept="image/*,video/*" 
+                        onChange={e => setFoto(e.target.files[0])} 
+                        required
+                    />
                     
                     <button type="submit" className="cta-button" disabled={carregando}>
                         {carregando ? "Processando..." : "Publicar Agora"}
@@ -145,13 +160,20 @@ const Admin = () => {
                 </form>
             </div>
 
-            {/* LISTA DE GERENCIAMENTO (DELETE) */}
             <div className="form-card" style={{marginTop: '30px'}}>
                 <h3>Gerenciar Galeria</h3>
                 <div className="admin-manage-list">
                     {postagens.map(post => (
                         <div key={post.id} className="admin-item">
-                            <img src={post.imagem_url} alt={post.titulo} />
+                            {/* MINIATURA: Se for vídeo, mostra um ícone, se imagem, mostra a foto */}
+                            {post.tipo === 'video' ? (
+                                <div style={{width: '60px', height: '60px', background: '#2B79C2', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white'}}>
+                                    <i className="fas fa-video"></i>
+                                </div>
+                            ) : (
+                                <img src={post.imagem_url} alt={post.titulo} />
+                            )}
+                            
                             <div className="admin-item-info">
                                 <strong>{post.titulo}</strong>
                                 <button 
