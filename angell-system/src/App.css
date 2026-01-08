@@ -46,10 +46,31 @@ html, body {
 }
 
 body {
-    background: linear-gradient(135deg, #F8F9FA 0%, #E8F4FF 100%);
+    /* 1. Criamos duas camadas de fundo: */
+    /* A primeira é o seu gradiente (com um pouco de transparência) */
+    /* A segunda é a imagem do logo que se repete */
+    background: 
+        linear-gradient(135deg, rgba(25, 42, 58, 0.95) 0%, rgba(30, 45, 58, 0.95) 100%),
+        url('/logo.jpeg');
+
+    /* 2. Configuramos o tamanho e repetição */
+    background-size: cover, 150px; /* 'cover' para o gradiente, '150px' para o tamanho do logo */
+    background-repeat: no-repeat, repeat; /* O gradiente não repete, o logo sim */
+    background-attachment: fixed; /* O fundo fica fixo enquanto o usuário rola a página */
+filter: contrast(110%);
+background-blend-mode: luminosity;
+    /* 3. A MÁGICA: Mistura o branco do JPEG com o gradiente */
+    background-blend-mode: multiply; 
+    
+    /* 4. Estilos de texto e layout */
     color: var(--preto);
     line-height: 1.6;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
     overflow-x: hidden;
+   
 }
 
 /* ============================================
@@ -75,7 +96,7 @@ body {
 }
 
 .logo-container img {
-    height: 55px;
+    height: 85px;
     border-radius: 50%;
     border: 3px solid var(--branco);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
@@ -203,7 +224,7 @@ body {
 
 #hero-logo {
     position: absolute;
-    top: 50%;
+    top: 40%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 65vw;
@@ -437,7 +458,7 @@ body {
         width: 95%;
         z-index: 10;
         margin-top: 10px;
-        padding: 15px;
+        padding: 5px;
     }
 }
 
