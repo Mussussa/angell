@@ -2,39 +2,39 @@ import React, { useState } from 'react';
 import '../App.css';
 
 const Hero = () => {
-    // Estado para controlar se o menu de contatos está aberto ou fechado
     const [menuAberto, setMenuAberto] = useState(false);
+
+    // Função para fechar o menu
+    const fecharMenu = () => setMenuAberto(false);
 
     return (
         <section className="hero">
-            {/* O Vídeo de fundo */}
-            {/* <video autoPlay muted loop playsInline className="video-bg">
-                <source src="/video-escola.mp4" type="video/mp4" />
-                Seu navegador não suporta vídeos.
-            </video> */}
-            
-            {/* O Logo que aparece no Hero */}
+            {/* OVERLAY: Camada invisível que fecha o menu ao clicar fora */}
+            {menuAberto && (
+                <div 
+                    className="menu-overlay-fix" 
+                    onClick={fecharMenu}
+                ></div>
+            )}
+
             <img src="/logo.jpeg" id="hero-logo" alt="Logo Angell" />
 
             <div className="hero-content">
                 <h1 id="welcome-text">Angell International Community School</h1>
                 <p>"Educar com amor, formar com valor"</p>
                 
-                {/* Botão com evento de clique do React */}
-                <div className="cta-wrapper" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <div className="cta-wrapper">
                     <button 
-                        className="cta-button" 
+                        className={`cta-button ${menuAberto ? 'active' : ''}`}
                         onClick={() => setMenuAberto(!menuAberto)}
-                        style={{ border: 'none', cursor: 'pointer' }}
                     >
-                        Solicitar Informações
+                        {menuAberto ? 'Fechar Opções' : 'Solicitar Informações'}
                     </button>
 
-                    {/* Menu Social - Só aparece se menuAberto for true */}
                     {menuAberto && (
-                        <div className="options-menu show">
+                        <div className="options-menu">
                             <p><small>Falar via:</small></p>
-                            <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                            <div className="options-grid">
                                 <a href="https://wa.me/258878971574" className="opt whatsapp">
                                     <i className="fab fa-whatsapp"></i> WhatsApp
                                 </a>
