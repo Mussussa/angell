@@ -8,7 +8,7 @@ const Footer = () => {
                 <div className="contact-info">
                     <h4>Contacte-nos</h4>
                     <p><i className="fas fa-phone"></i> +258 877157154</p>
-                    <p><i className="fas fa-envelope"></i> <a href="mailto:angellinternationalcomunity@gmail.com" className="opt email">angellinternationalcomunity@gmail.com</a></p>
+                    <p><i className="fas fa-envelope"></i> <a href="mailto:angellinternationalcomunity@gmail.com" className="opt email">Email</a></p>
                 </div>
                 <div className="location-info">
                     <h4>Horário</h4>

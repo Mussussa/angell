@@ -152,12 +152,14 @@ body {
 .hero {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    /* 100vh garante que cubra a altura total da tela do dispositivo */
+    height: 100vh; 
+    min-height: 600px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--azul-crianca) 0%, var(--roxo-magico) 100%);
+    overflow: hidden; /* Corta qualquer transbordamento lateral */
+    background-color: #010; /* Cor de fundo caso a mídia falhe */
 }
 
 .video-bg {
@@ -171,6 +173,17 @@ body {
     opacity: 0.3;
 }
 
+.hero-bg-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/capa.jpeg');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
 /* Balões flutuantes */
 .hero::before {
     content: '🎈🎨✏️🎵🩰🎭';
@@ -192,7 +205,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 300px;
+    width: 70vw;
     height: auto;
     opacity: 0.1;
     z-index: 1;
@@ -803,4 +816,308 @@ footer i {
     font-size: 2rem;
     opacity: 0.1;
     animation: float 15s infinite linear reverse;
+}
+
+
+/* ============================================
+   ADMIN PANEL - SIMPLES
+   ============================================ */
+
+/* Login Container */
+.admin-login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: var(--azul-royal);
+}
+
+/* Login Card */
+.login-card {
+    background: var(--branco-puro);
+    padding: 40px 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-card h2 {
+    color: var(--azul-royal);
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid var(--cinza-claro);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--amarelo-sol);
+}
+
+.login-card .cta-button {
+    width: 100%;
+    padding: 15px;
+    background: var(--amarelo-sol);
+    color: var(--preto-azul);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.login-card .cta-button:hover {
+    background: var(--amarelo-sol-escuro);
+    transform: translateY(-2px);
+}
+
+.login-card .cta-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Dashboard */
+.admin-dashboard {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: var(--cinza-claro);
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    background: var(--branco-puro);
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--amarelo-sol);
+}
+
+.form-card header h2 {
+    color: var(--azul-royal);
+    font-size: 1.5rem;
+}
+
+.form-card header button {
+    color: var(--vermelho-vivo);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.form-card header button:hover {
+    background: rgba(226, 58, 40, 0.1);
+}
+
+/* Form */
+.post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-form input[type="text"],
+.post-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--cinza-claro);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.post-form input[type="text"]:focus,
+.post-form textarea:focus {
+    outline: none;
+    border-color: var(--azul-royal);
+}
+
+.post-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.post-form input[type="file"] {
+    padding: 15px;
+    border: 2px dashed var(--cinza-medio);
+    border-radius: 8px;
+    background: rgba(43, 121, 194, 0.05);
+    cursor: pointer;
+}
+
+.post-form .cta-button {
+    background: var(--azul-royal);
+    color: var(--branco-puro);
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.post-form .cta-button:hover {
+    background: var(--azul-royal-escuro);
+    transform: translateY(-2px);
+}
+
+.post-form .cta-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 30px 20px;
+    }
+    
+    .form-card {
+        padding: 20px;
+    }
+    
+    .form-card header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .form-card header button {
+        align-self: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-login-container,
+    .admin-dashboard {
+        padding: 15px;
+    }
+    
+    .login-card h2 {
+        font-size: 1.5rem;
+    }
+    
+    .form-card header h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* MODAL DE TELA CHEIA */
+.image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 25, 47, 0.95); /* Azul marinho profundo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    background: white;
+    padding: 15px;
+    border-radius: 30px;
+    border: 6px solid var(--amarelo-sol);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-modal-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 20px;
+    object-fit: contain;
+}
+
+.modal-caption {
+    text-align: center;
+    padding: 15px;
+}
+
+.modal-caption h3 {
+    color: var(--azul-royal);
+    margin-bottom: 5px;
+    font-family: 'Comic Neue', cursive;
+}
+
+.close-modal {
+    position: absolute;
+    top: -20px;
+    right: 0px;
+    background: var(--vermelho-escola);
+    color: rgb(226, 9, 9);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 0px solid rgb(184, 25, 25);
+    font-size: 40px;
+    cursor: pointer;
+    
+    z-index: 10000;
+}
+
+/* EFEITO NA GALERIA */
+.gallery-overlay-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 121, 194, 0.4); /* Azul royal suave */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+    color: white;
+    font-size: 2rem;
+}
+
+.gallery-card:hover .gallery-overlay-icon {
+    opacity: 1;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
 }

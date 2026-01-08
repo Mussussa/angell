@@ -1,22 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { supabase } from '../supabaseClient'; // Importa a conexão que criamos acima
+import { supabase } from '../supabaseClient';
 import '../App.css';
 
 const Gallery = () => {
-  // Estado para guardar os dados vindos do banco
   const [acontecimentos, setAcontecimentos] = useState([]);
   const [carregando, setCarregando] = useState(true);
+  
+  // ESTADO PARA O MODAL (TELA CHEIA)
+  const [fotoSelecionada, setFotoSelecionada] = useState(null);
 
-  // useEffect executa a busca assim que o componente aparece na tela
   useEffect(() => {
     const buscarDados = async () => {
       try {
         setCarregando(true);
-        // Busca na tabela 'acontecimentos' todas as colunas (*)
         const { data, error } = await supabase
           .from('acontecimentos')
           .select('*')
-          .order('id', { ascending: false }); // Mostra os novos primeiro
+          .order('id', { ascending: false });
 
         if (error) throw error;
         setAcontecimentos(data);
@@ -31,31 +31,65 @@ const Gallery = () => {
   }, []);
 
   if (carregando) {
-    return <p style={{ textAlign: 'center', padding: '20px' }}>Carregando galeria...</p>;
+    return (
+      <div className="loader-infantil">
+        <p>🎨 Carregando nossa galeria mágica...</p>
+      </div>
+    );
   }
 
   return (
-    <div className="gallery-grid">
-      {/* Se não houver nada no banco, mostra uma mensagem amigável */}
-      {acontecimentos.length === 0 ? (
-        <p style={{ textAlign: 'center', gridColumn: '1/-1' }}>Nenhum acontecimento postado ainda.</p>
-      ) : (
-        acontecimentos.map((item) => (
-          <div key={item.id} className="gallery-card">
-            <div className="gallery-image-container">
-              {/* Agora usamos a coluna imagem_url do seu banco de dados */}
-              <img src={item.imagem_url} alt={item.titulo} />
-            </div>
-            <div className="gallery-info">
-              <h3>{item.titulo}</h3>
-              <p className="event-desc">{item.descricao}</p>
-              <div className="client-comment">
-                <i className="fas fa-quote-left"></i>
-                <span>{item.comentario}</span>
+    <div className="container">
+      <h2 className="section-title">Nossas Aventuras</h2>
+      
+      <div className="gallery-grid">
+        {acontecimentos.length === 0 ? (
+          <p style={{ textAlign: 'center', gridColumn: '1/-1' }}>
+            Ainda não temos fotos novas, volte logo! 🌟
+          </p>
+        ) : (
+          acontecimentos.map((item) => (
+            <div 
+              key={item.id} 
+              className="gallery-card"
+              onClick={() => setFotoSelecionada(item)} // Abre o modal
+              style={{ cursor: 'zoom-in' }}
+            >
+              <div className="gallery-image-container">
+                <img src={item.imagem_url} alt={item.titulo} />
+                <div className="gallery-overlay-icon">
+                   <i className="fas fa-search-plus"></i>
+                </div>
+              </div>
+              <div className="gallery-info">
+                <h3>{item.titulo}</h3>
+                <p className="event-desc">{item.descricao}</p>
+                {item.comentario && (
+                  <div className="client-comment">
+                    <i className="fas fa-heart"></i>
+                    <span>{item.comentario}</span>
+                  </div>
+                )}
               </div>
             </div>
+          ))
+        )}
+      </div>
+
+      {/* MODAL DE TELA CHEIA (LIGHTBOX) */}
+      {fotoSelecionada && (
+        <div className="image-modal-overlay" onClick={() => setFotoSelecionada(null)}>
+          <div className="image-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="close-modal" onClick={() => setFotoSelecionada(null)}>&times;</button>
+            
+            <img src={fotoSelecionada.imagem_url} alt={fotoSelecionada.titulo} />
+            
+            <div className="modal-caption">
+              <h3>{fotoSelecionada.titulo}</h3>
+              <p>{fotoSelecionada.descricao}</p>
+            </div>
           </div>
-        ))
+        </div>
       )}
     </div>
   );
