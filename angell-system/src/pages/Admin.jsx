@@ -175,7 +175,7 @@ const Admin = () => {
                             )}
                             
                             <div className="admin-item-info">
-                                <strong>{post.titulo}</strong>
+                                <strong className='client-comment'>{post.titulo}</strong>
                                 <button 
                                     onClick={() => deletarPostagem(post.id, post.imagem_url)}
                                     className="btn-delete"

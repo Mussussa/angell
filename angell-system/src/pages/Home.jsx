@@ -53,10 +53,7 @@ const Home = () => {
         </section>
 
         <section id="acontecimentos" style={{ padding: '60px 0' }}>
-          <h2 className="section-title">Acontecimentos da Instituição</h2>
-          <p style={{ textAlign: 'center', marginBottom: '30px' }}>
-            Fique por dentro do que acontece na Angell School
-          </p>
+          
           <Gallery />
         </section>
       </main>

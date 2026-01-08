@@ -573,6 +573,8 @@ body {
 
 .gallery-info {
     padding: 25px;
+    word-wrap: break-word; /* Força a quebra de palavras longas */
+    overflow-wrap: break-word;
 }
 
 .gallery-info h3 {
@@ -580,6 +582,9 @@ body {
     margin-bottom: 15px;
     font-size: 1.5rem;
     font-weight: 900;
+    /* Impede que o título extrapole */
+    display: block;
+    width: 100%;
 }
 
 .event-desc {
@@ -1171,4 +1176,40 @@ footer i {
   height: 100%;
   object-fit: cover; /* Garante que o vídeo preencha o quadrado da mesma forma que a foto */
   border-radius: 15px 15px 0 0;
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 900px;
+    width: 95%; /* Melhor para mobile */
+    max-height: 95vh; /* Não deixa o modal ser maior que a tela */
+    background: white;
+    padding: 15px;
+    border-radius: 30px;
+    border: 6px solid var(--amarelo-sol);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto; /* Adiciona rolagem se o texto for gigante */
+}
+
+.modal-caption {
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+/* Importante: O comentário do cliente precisa de espaço para crescer */
+.client-comment {
+    background: linear-gradient(135deg, var(--azul-crianca), var(--verde-natureza));
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    font-style: italic;
+    position: relative;
+    border-left: 5px solid var(--amarelo-sol);
+    /* Garante que o texto longo não suma */
+    word-break: break-word;
+    display: block;
 }
