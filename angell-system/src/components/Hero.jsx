@@ -8,10 +8,10 @@ const Hero = () => {
     return (
         <section className="hero">
             {/* O Vídeo de fundo */}
-            <video autoPlay muted loop playsInline className="video-bg">
+            {/* <video autoPlay muted loop playsInline className="video-bg">
                 <source src="/video-escola.mp4" type="video/mp4" />
                 Seu navegador não suporta vídeos.
-            </video>
+            </video> */}
             
             {/* O Logo que aparece no Hero */}
             <img src="/logo.jpeg" id="hero-logo" alt="Logo Angell" />
