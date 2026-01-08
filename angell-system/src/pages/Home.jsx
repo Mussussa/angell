@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import PriceBanner from '../components/PriceBanner';
 import Gallery from '../components/Gallery';
 import Footer from '../components/Footer';
+import Perguntas from '../components/Perguntas';  
 
 const Home = () => {
   return (
@@ -19,7 +20,7 @@ const Home = () => {
 
       {/* 4. Conteúdo Principal */}
       <main className="container">
-        <section id="sobre" style={{ padding: '60px 0' }}>
+        <section id="sobre" style={{ padding: '6px 0' }}>
           <h2 className="section-title">Nossos Serviços</h2>
           
           <div className="grid">
@@ -56,9 +57,13 @@ const Home = () => {
           
           <Gallery />
         </section>
+        <section id="faq" style={{ padding: '1px 0' }}>
+          <Perguntas />
+        </section>
       </main>
 
       {/* 5. Rodapé com Contatos */}
+      
       <Footer />
     </div>
   );
