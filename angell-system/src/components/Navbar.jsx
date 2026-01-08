@@ -17,9 +17,9 @@ const Navbar = () => {
                 <a href="#requisitos" onClick={() => setMenuAtivo(false)}>Inscrições</a>
                 <a href="#contacto" onClick={() => setMenuAtivo(false)}>Contacto</a>
                 {/* Link para o sistema administrativo */}
-                {/* <Link title="Área Restrita" to="/admin" className="admin-lock">
+                <Link title="Área Restrita" to="/admin" className="admin-lock">hhh
                     <i className="fas fa-lock"></i>
-                </Link> */}
+                </Link> 
             </div>
 
             <div className="menu-toggle" onClick={() => setMenuAtivo(!menuAtivo)}>
