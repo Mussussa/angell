@@ -18,9 +18,9 @@ const Footer = () => {
             <div className="dev-credit">
                 <p>&copy; 2026 Angell International School.</p>
                 <p>Desenvolvido por: <strong>Ismael Mussussa Chaibo</strong></p>
-                <a href="/admin" style={{ opacity: 0.3, fontSize: '10px', textDecoration: 'none', color: 'inherit' }}>
-       🔐 Área Restrita
-    </a>
+                <Link to="/admin" style={{ opacity: 0.3, fontSize: '10px', textDecoration: 'none', color: 'inherit' }}>
+        🔐 Área Restrita
+    </Link>
                  </div>
         </footer>
     );
